@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="./src/output.css" rel="stylesheet" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <div class="min-h-screen flex justify-center items-center w-full flex-col">
+      <h1 id="Saludo" class="font-black text-3xl lg:text-5xl text-center"></h1>
+
+      <div id="Contenedor" class="flex flex-col">
+        <h1 class="font-black text-center text-3xl">Inventario</h1>
+
+        <input
+          type="text"
+          placeholder="Nombre producto"
+          id="AgregarNomInput"
+          class="m-2 p-2"
+        />
+        <input
+          type="text"
+          placeholder="Precio producto"
+          id="AgregarPrecio"
+          class="m-2 p-2"
+        />
+        <button data-accion="Agregar" class="p-1.5 border rounded-bl-3xl">
+          Agregar
+        </button>
+        <ul
+          id="Lista"
+          class="grid grid-cols-3 gap-4 w-full p-4 overflow-y-auto max-h-[50vh] mt-10"
+        ></ul>
+        <h1 class="font-black text-3xl lg:text-5xl text-center">Carrito</h1>
+        <ul id="Carrito"></ul>
+        <div id="CarritoTC"></div>
+      </div>
+    </div>
+    <script src="/TS/peticiones/peticiones.js"></script>
+  </body>
+</html>

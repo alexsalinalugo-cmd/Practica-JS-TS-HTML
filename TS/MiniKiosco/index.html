@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kiosco Ssuana</title>
+    <link href="./src/output.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div
+      id="ContenedorPrincipal"
+      class="h-full min-w-screen flex flex-col justify-center items-center"
+    >
+      <section
+        class="flex flex-col justify-center items-center m-auto w-full max-w-4xl p-5 gap-2"
+      >
+        <div
+          class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-4 w-full"
+        >
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Nombre</h2>
+            <input
+              type="text"
+              placeholder="Nombre:ejemplo mayonesa"
+              id="Nombre"
+            />
+          </div>
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Precio Costo</h2>
+            <input
+              type="text"
+              placeholder="Precio:ejemplo 2000"
+              id="PrecioCosto"
+            />
+          </div>
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Precio venta</h2>
+            <input
+              type="text"
+              placeholder="Precio:ejemplo 3000"
+              id="PrecioVenta"
+            />
+          </div>
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Stock</h2>
+            <input type="text" placeholder="Stock:ejemplo 10" id="Stock" />
+          </div>
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Código QR</h2>
+            <button data-accion="Camera" class="p-1.5 border">Escanear</button>
+            <div id="lector-qr" style="width: 500px"></div>
+            <input
+              type="text"
+              id="InputQR"
+              readonly
+              placeholder="Escanee un código..."
+              class="bg-gray-100"
+            />
+          </div>
+
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Categoria</h2>
+            <input
+              type="text"
+              placeholder="Categoria:ejemplo almacen"
+              id="Categoria"
+            />
+          </div>
+          <div class="flex flex-col justify-center items-center">
+            <h2 class="text-2xl font-black">Proveedor</h2>
+            <input
+              type="text"
+              placeholder="Proveedor:ejemplo Maxi"
+              id="Proveedor"
+            />
+          </div>
+        </div>
+        <button data-accion="AgregarPro" class="border p-1.5" rounded-lg m-10>
+          Agregar
+        </button>
+      </section>
+      <h1 class="text-5xl text-center font-black">Productos</h1>
+      <ul
+        id="Contenedor"
+        class="flex flex-col justify-center items-center font-black"
+      ></ul>
+      <h1 class="text-5xl text-center font-black mt-10">Carrito</h1>
+      <div
+        id="Carrito"
+        class="flex flex-col justify-center items-center font-black"
+      ></div>
+
+      <h1 id="Total"></h1>
+
+      <button
+        data-accion="FinalizarCompra"
+        class="font-black p-1.5 border rounded-lg mt-10"
+      >
+        Finalizar
+      </button>
+      <h1 id="mensaje"></h1>
+    </div>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script type="module" src="kiosco2BD.js"></script>
+  </body>
+</html>

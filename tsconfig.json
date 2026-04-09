@@ -1,0 +1,54 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    // "rootDir": "./src",
+    // "outDir": "./dist",
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "ESNext",
+    "target": "ESNext",
+    "types": [],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+    // Recommended Options
+    "strict": true,
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+  }
+}
+// Aquí te explico lo más importante que tenés habilitado para que entiendas quién manda en tu código:
+// 1. Los "Traductores" (Configuración Base)
+// "target": "ESNext": Le dice a TS que genere JavaScript de la última versión posible. Como estás usando navegadores modernos, no hace falta que lo traduzca a "lenguaje antiguo".
+// "module": "ESNext": Usa el sistema de módulos moderno (import / export). Por eso te tiraba el error de exports: porque TS ahora espera que el navegador maneje los archivos como piezas independientes.
+// 2. Los Mapas de Ayuda (Generación de archivos)
+// "sourceMap": true: Crea los archivos .map. Sirven para que, cuando inspecciones el error en el navegador, te diga la línea exacta de tu archivo .ts y no del .js.
+// "declaration": true: Crea los archivos .d.ts. Son los que le dicen a otros archivos (o a VS Code) qué tipos de datos usaste, para que el autocompletado funcione perfecto.
+// 3. Las "Reglas del Entrenador" (Seguridad)
+// "strict": true: Es el modo "jefe difícil". Activa todas las comprobaciones de seguridad. No te va a dejar pasar ni un solo undefined o null sin que lo manejes.
+// "noUncheckedIndexedAccess": true: Esta es muy pro. Si tenés un array de socios y querés acceder al socio número 100, TS te va a obligar a chequear si existe antes de usarlo, para evitar que la app explote si el array es más corto.
+// 4. Compatibilidad con React
+// "jsx": "react-jsx": Esta es la que te permite escribir etiquetas tipo HTML dentro de archivos .tsx sin tener que importar React en cada archivo. Es la configuración estándar de los React modernos (Vite, por ejemplo).
+// 5. Configuración de Módulos Estricta
+// "verbatimModuleSyntax": true: Esta es la que te causó el problema. Te obliga a que seas muy explícito. Si un archivo tiene un export o un import, TS lo trata sí o sí como un módulo.
+// "moduleDetection": "force": Obliga a TS a tratar a todos los archivos como módulos independientes, incluso si no tienen la palabra export. Esto evita que una variable en script1.ts choque con una en script2.ts.

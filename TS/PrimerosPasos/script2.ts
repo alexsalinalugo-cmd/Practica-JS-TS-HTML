@@ -1,0 +1,1 @@
+console.log("hola mundo en el ts 2 aaa");
